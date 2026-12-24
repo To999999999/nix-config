@@ -11,7 +11,7 @@ in
     inputs.sops-nix.nixosModules.sops
 
     # Common modules
-    ../modules/darwin/packages.nix
+    ../modules/common/packages.nix
     ../modules/common/zsh.nix
     ../modules/common/ssh_server.nix
     ../modules/common/ssh.nix
