@@ -16,21 +16,23 @@
         "type": "github"
       }
     },
-    "mail-html-open": {
+    "fan-controller": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": [
+          "nixpkgs-nixos"
+        ]
       },
       "locked": {
-        "lastModified": 1784659586,
-        "narHash": "sha256-lb7mu36wtHljKjybN8xMzHzqKTKHBQCel637iAs57lw=",
+        "lastModified": 1797974803,
+        "narHash": "sha256-QJa9k64jGSSPyzW90S5FdTaoswXB6zzLS3yf6arsxlU=",
         "owner": "To999999999",
-        "repo": "mail-html-open",
-        "rev": "8938a84a594bac348e84883136f08a73e864b228",
+        "repo": "fan-controller",
+        "rev": "780787ef105012a8ac806ce63acdf5abf6f4ddf5",
         "type": "github"
       },
       "original": {
         "owner": "To999999999",
-        "repo": "mail-html-open",
+        "repo": "fan-controller",
         "type": "github"
       }
     },
@@ -77,22 +79,6 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
         "lastModified": 1797493581,
         "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "NixOS",
@@ -107,13 +93,30 @@
         "type": "github"
       }
     },
+    "nixpkgs-nixos": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "brew-src": "brew-src",
-        "mail-html-open": "mail-html-open",
+        "fan-controller": "fan-controller",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs",
+        "nixpkgs-nixos": "nixpkgs-nixos",
         "sops-nix": "sops-nix"
       }
     },

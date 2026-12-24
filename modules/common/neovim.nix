@@ -2,7 +2,7 @@
 
 let
   # Python runtime used by Neovim plugins and Python-based tooling.
-  python = pkgs.python3.withPackages (pythonPackages: with pythonPackages; [
+  pythonEnv = pkgs.python3.withPackages (ps: with ps; [
     pip
     pynvim
     virtualenv
@@ -15,7 +15,7 @@ in
 
     # General build tools
     clang
-    clang-tools # Includes clangd
+    clang-tools
     cmake
     gnumake
     pkg-config
@@ -27,26 +27,26 @@ in
     ripgrep
     fd
 
-    # JavaScript / TypeScript plugin ecosystem
-    nodejs # Includes npm
+    # JavaScript / TypeScript
+    nodejs
 
-    # Rust plugin and native-extension builds
+    # Rust
     cargo
     rustc
 
-    # Python plugin ecosystem
-    python
+    # Python
+    pythonEnv
 
-    # Common dependencies used by Neovim plugins
+    # Common plugin dependencies
     git
     curl
     wget
     jq
 
-    # Tree-sitter parser support
+    # Tree-sitter
     tree-sitter
 
-    # Lua tooling
+    # Lua
     lua
     luarocks
 

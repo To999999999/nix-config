@@ -45,7 +45,7 @@ in
   # ---------------------------------------------------------------------------
 
   sops = {
-    defaultSopsFile = ../secrets/wireguard.yaml;
+    defaultSopsFile = ../../secrets/wireguard.yaml;
 
     secrets = {
       "wg-client-private" = {

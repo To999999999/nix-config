@@ -1,10 +1,11 @@
 {
-  description = "MacbookPro";
+  description = "Declarative multi-host system configurations";
 
   inputs = {
     
     # The packages
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs-nixos.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # The darwin specifics (configuration etc)
     nix-darwin.url = "github:nix-darwin/nix-darwin/master";
@@ -21,15 +22,15 @@
       inputs.brew-src.follows = "brew-src";
     };
 
-    # To manage homebrew
-    # nix-homebrew.url = "github:zhaofengli/nix-homebrew";
-
     # For managing secrets (encryption)
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Self made to open mails in the browser from aerc
-    mail-html-open.url = "github:To999999999/mail-html-open";
+    # For managing the fan (on the raspberry pi)
+    fan-controller = {
+      url = "github:To999999999/fan-controller";
+      inputs.nixpkgs.follows = "nixpkgs-nixos";
+    };
   };
 
   outputs = inputs : {
@@ -37,10 +38,22 @@
       # Declares the arguments that can be used inside my modules
       specialArgs = {
         inherit inputs; #Means inputs = inputs
+        hostOS = "darwin";
       };
 
       modules = [
-        ./mbp.nix
+        ./hosts/mbp.nix
+      ];
+    };
+
+    nixosConfigurations.pi = inputs.nixpkgs-nixos.lib.nixosSystem {
+      specialArgs = {
+        inherit inputs;
+        hostOS = "nixos";
+      };
+
+      modules = [
+        ./hosts/pi.nix
       ];
     };
   };

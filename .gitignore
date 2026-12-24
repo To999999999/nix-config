@@ -13,10 +13,10 @@ result-*
 *.swp
 *~
 
-# Local secrets
+# Local secrets and private keys
 .env
 .env.*
-secrets/
 *.pem
 *.key
-
+*.local.*
+*.unencrypted.*
