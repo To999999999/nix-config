@@ -7,7 +7,7 @@ umask 077
 # -----------------------------------------------------------------------------
 
 # Usage: ./install.sh [repository-url]
-REPOSITORY_URL="${1:-https://github.com/To999999999/nix-configs.git}"
+REPOSITORY_URL="${1:-https://github.com/To999999999/nix-config.git}"
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 SCRIPT_PATH="$SCRIPT_DIR/$(basename -- "${BASH_SOURCE[0]}")"

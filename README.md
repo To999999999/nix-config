@@ -29,7 +29,7 @@ bootstrap/
 Open an interactive terminal in that directory and run:
 
 ```sh
-curl -fsSLo install.sh https://raw.githubusercontent.com/To999999999/nix-configs/main/installation/install.sh && chmod +x install.sh && ./install.sh
+curl -fsSLo install.sh https://raw.githubusercontent.com/To999999999/nix-config/main/installation/install.sh && chmod +x install.sh && ./install.sh
 ```
 
 **Run this as your normal user, not as root.** The installer uses `sudo` internally when necessary. It will ask for the relevant passphrases and confirmations during setup.
