@@ -184,7 +184,9 @@ in
         pinentryPackage = pkgs.pinentry-curses;
       };
 
+      # Smartcard and YubiKey support.
       hardware.gpgSmartcards.enable = true;
+      services.pcscd.enable = true;
 
     } else throw "Unsupported operating system: ${hostOS}")
   ];
