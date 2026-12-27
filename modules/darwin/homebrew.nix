@@ -40,6 +40,7 @@
       "signal"
       "docker-desktop"
       "thunderbird"
+      "boosteroid"
     ];
 
     masApps = {
