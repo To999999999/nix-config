@@ -7,7 +7,6 @@ let
 
   wireguard = {
     interface = "wg0";
-    externalInterface = "end0";
     port = 51820;
 
     addresses = [
@@ -94,8 +93,7 @@ in
     enable = true;
     enableIPv6 = true;
 
-    externalInterface = wireguard.externalInterface;
-
+    # Leave the external interface unspecified for hardware independence.
     internalInterfaces = [
       wireguard.interface
     ];
