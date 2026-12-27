@@ -20,3 +20,6 @@ result-*
 *.key
 *.local.*
 *.unencrypted.*
+
+# Encrypted private-key backups
+*.tar.gz.gpg
