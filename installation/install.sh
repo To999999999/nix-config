@@ -481,6 +481,50 @@ finish_user_setup() {
 }
 
 # -----------------------------------------------------------------------------
+# Configure Git push URLs
+# -----------------------------------------------------------------------------
+
+configure_git_push_urls() {
+  msg "Configuring Git repositories for SSH pushes..."
+
+  local directory
+  local origin
+  local repository
+  local push_url
+
+  for directory in "$CONFIG_DIR" "$HOME/dotfiles"; do
+    if [[ ! -d "$directory/.git" ]]; then
+      warn "Repository not found at $directory; skipping."
+      continue
+    fi
+
+    if ! origin="$(git -C "$directory" config --get remote.origin.url)"; then
+      warn "No origin remote configured for $directory; skipping."
+      continue
+    fi
+
+    repository="$(normalize_repository_url "$origin")"
+
+    # Derive the SSH URL from the existing origin so custom GitHub
+    # repositories and forks work too.
+    case "$repository" in
+      https://github.com/*/*)
+        push_url="git@github.com:${repository#https://github.com/}.git"
+
+        # Keep the existing fetch URL unchanged.
+        git -C "$directory" remote set-url --push origin "$push_url"
+
+        msg "SSH push URL configured for $directory."
+        ;;
+
+      *)
+        warn "Not a GitHub origin for $directory; leaving it unchanged."
+        ;;
+    esac
+  done
+}
+
+# -----------------------------------------------------------------------------
 # Main
 # -----------------------------------------------------------------------------
 
@@ -513,6 +557,7 @@ main() {
   check_pi_hardware
   rebuild_system
   finish_user_setup
+  configure_git_push_urls
 
   msg "System rebuild completed."
   msg "Open a new terminal to load your updated shell environment."
@@ -522,3 +567,4 @@ main() {
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
   main "$@"
 fi
+
