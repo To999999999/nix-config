@@ -23,11 +23,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797974803,
-        "narHash": "sha256-QJa9k64jGSSPyzW90S5FdTaoswXB6zzLS3yf6arsxlU=",
+        "lastModified": 1798453496,
+        "narHash": "sha256-gdGtgZeqo/Fl8D8bX7KNNAYnCjPTXxG/MyQVZ1C4uc4=",
         "owner": "To999999999",
         "repo": "fan-controller",
-        "rev": "780787ef105012a8ac806ce63acdf5abf6f4ddf5",
+        "rev": "3cbea7cbe2c762c3e05b64c62beaf3a7a616a306",
         "type": "github"
       },
       "original": {
