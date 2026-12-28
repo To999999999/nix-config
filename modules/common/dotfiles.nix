@@ -26,31 +26,56 @@ let
 
     export PATH="${bootstrapPath}:/usr/bin:/bin:/usr/sbin:/sbin"
 
+    dotfiles_directory="$HOME/dotfiles"
+    bootstrap_marker="$dotfiles_directory/.git/nix-bootstrap-complete"
+
     echo "Running dotfiles bootstrap..." >&2
 
-    # Install dotfiles only on a fresh setup.
-    if [ ! -d "$HOME/dotfiles" ]; then
+    # Clone the repository if necessary.
+    if [ ! -d "$dotfiles_directory/.git" ]; then
+      if [ -e "$dotfiles_directory" ] || [ -L "$dotfiles_directory" ]; then
+        echo "Dotfiles directory exists but is not a Git repository." >&2
+        exit 1
+      fi
+
       echo "Cloning dotfiles..." >&2
 
       git clone \
         https://github.com/To999999999/dotfiles.git \
-        "$HOME/dotfiles"
-
-      cd "$HOME/dotfiles"
-      ./pdot.sh
-
-      # Refresh GPG configuration if GPG is available.
-      if command -v gpgconf >/dev/null 2>&1; then
-        ${if isDarwin then ''
-          gpgconf --kill gpg-agent
-          gpgconf --launch gpg-agent
-        '' else if isNixOS then ''
-          gpgconf --reload gpg-agent
-        '' else throw "Unsupported operating system: ${hostOS}"}
-      fi
-    else
-      echo "Dotfiles already exist; skipping." >&2
+        "$dotfiles_directory"
     fi
+
+    # Skip installation if the bootstrap has already completed.
+    if [ -f "$bootstrap_marker" ]; then
+      echo "Dotfiles already installed; skipping." >&2
+      exit 0
+    fi
+
+    # Install dotfiles without interactive confirmation.
+    # Existing conflicting files are backed up by pdot.
+    echo "Installing dotfiles..." >&2
+
+    cd "$dotfiles_directory"
+
+    ${pkgs.bash}/bin/bash ./pdot.sh -y
+
+    # Record successful completion.
+    touch "$bootstrap_marker"
+
+    # Refresh GPG configuration if GPG is available.
+    if command -v gpgconf >/dev/null 2>&1; then
+      ${if isDarwin then ''
+        gpgconf --kill gpg-agent || true
+
+        gpgconf --launch gpg-agent ||
+          echo "Warning: could not launch GPG agent." >&2
+      '' else if isNixOS then ''
+        gpgconf --reload gpg-agent ||
+          echo "Warning: could not reload GPG agent." >&2
+      '' else throw "Unsupported operating system: ${hostOS}"}
+    fi
+
+    echo "Dotfiles bootstrap completed." >&2
   '';
 
 in
