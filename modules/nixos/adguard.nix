@@ -33,11 +33,11 @@ in
     enable = true;
     mutableSettings = false;
 
-    # Web interface.
-    host = serverIPv4;
-    port = webPort;
-
     settings = {
+      
+      # Web interface.
+      http.address = "${serverIPv4}:${toString webPort}";
+
       # No web interface authentication.
       users = [ ];
 
